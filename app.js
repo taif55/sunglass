@@ -24,7 +24,15 @@ hands.setOptions({
   minDetectionConfidence: 0.7,
   minTrackingConfidence: 0.7
 });
-
+// จัดการปุ่มกดถ่ายรูปด้วยตัวเอง (Manual Capture)
+const manualCaptureBtn = document.getElementById('manual-capture-btn');
+if (manualCaptureBtn) {
+  manualCaptureBtn.addEventListener('click', () => {
+    if (!isAnalyzing) {
+      triggerAnalysis();
+    }
+  });
+}
 hands.onResults((results) => {
   if (isAnalyzing) return;
 
