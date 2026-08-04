@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glasses AI Stylist Kiosk</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- MediaPipe Hand Detection -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="kiosk-container">
+    <!-- ส่วนแสดงกล้อง / ผลลัพธ์ -->
+    <div class="camera-section">
+      <video id="webcam" autoplay playsinline></video>
+      <canvas id="output_canvas" style="display:none;"></canvas>
+      <div id="countdown-overlay"></div>
+    </div>
+
+    <!-- ส่วนกล่องคำแนะนำด้านล่าง -->
+    <div class="analysis-section">
+      <div id="status-badge">✌️ ชู 2 นิ้ว เพื่อเริ่มวิเคราะห์</div>
+      <div id="ai-result">คำแนะนำจาก AI Stylist จะปรากฏตรงนี้...</div>
+    </div>
+  </div>
+
+  <script src="gemini-service.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
