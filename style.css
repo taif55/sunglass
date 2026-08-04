@@ -1,0 +1,104 @@
+/* กำหนดค่าเริ่มต้นและโทนสีเข้มสำหรับร้านแว่น */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Sukhumvit Set', 'Prompt', 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background-color: #0f172a;
+  color: #ffffff;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* แบ่งหน้าจอ Laptop เป็น 2 ฝั่ง (Grid Layout) */
+.kiosk-container {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr; /* ฝั่งกล้อง 60% : ฝั่งคำแนะนำ 40% */
+  width: 100vw;
+  height: 100vh;
+  background-color: #0f172a;
+}
+
+/* --- ฝั่งซ้าย: กล้อง Webcam --- */
+.camera-section {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-right: 2px solid #334155;
+}
+
+#webcam {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* กลับข้างภาพเหมือนส่องกระจกเงา */
+  transform: scaleX(-1);
+}
+
+/* ป้ายแสดงสถานะ (ลอยอยู่มุมบนซ้ายของฝั่งกล้อง) */
+#status-badge {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid #38bdf8;
+  color: #38bdf8;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+}
+
+/* --- ฝั่งขวา: กล่องคำแนะนำ AI --- */
+.analysis-section {
+  width: 100%;
+  height: 100%;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  overflow-y: auto;
+}
+
+.analysis-title {
+  font-size: 1.2rem;
+  color: #38bdf8;
+  margin-bottom: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+#ai-result {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: #f8fafc;
+  font-weight: 400;
+  white-space: pre-line; /* รองรับการเว้นวรรคและขึ้นบรรทัดใหม่จาก AI */
+  background: rgba(15, 23, 42, 0.5);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+/* ตกแต่ง Scrollbar ฝั่งขวา */
+.analysis-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+.analysis-section::-webkit-scrollbar-thumb {
+  background-color: #475569;
+  border-radius: 4px;
+}
