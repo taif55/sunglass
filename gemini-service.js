@@ -20,16 +20,22 @@ async function analyzeGlassesImage(base64Image) {
     }]
   };
 
-  try {
+ try {
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(requestBody)
     });
     const data = await response.json();
+    
+    if (!response.ok) {
+      console.error("API Error Response:", data);
+      return `เกิดข้อผิดพลาดจาก API: ${data.error?.message || response.statusText}`;
+    }
+    
     return data.candidates[0].content.parts[0].text;
   } catch (error) {
     console.error("Gemini API Error:", error);
-    return "ขออภัย ระบบประมวลผลผิดพลาด กรุณาลองใหม่อีกครั้งครับ";
+    return `ขออภัย เกิดข้อผิดพลาดในระบบ: ${error.message}`;
   }
 }
