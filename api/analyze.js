@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   try {
     // 1. ดึง API Key จากตู้เซฟของ Vercel
     const apiKey = process.env.GEMINI_API_KEY; 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`;
+   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
 
     // 2. รับข้อมูลภาพและคำสั่งที่หน้าเว็บส่งมา
     const { base64Data, promptText } = req.body;
