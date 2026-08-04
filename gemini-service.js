@@ -1,4 +1,4 @@
-const GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"; // ใส่ API Key จาก Google AI Studio
+const GEMINI_API_KEY = "AQ.Ab8RN6Jhc2IUeuDB6Wvf30P7x6-BdTBorLdj9JCsiDxXgpALvw"; // ใส่ API Key จาก Google AI Studio
 
 async function analyzeGlassesImage(base64Image) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
