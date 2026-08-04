@@ -1,4 +1,3 @@
-const GEMINI_API_KEY = "AQ.Ab8RN6Jhc2IUeuDB6Wvf30P7x6-BdTBorLdj9JCsiDxXgpALvw"; // ใส่ API Key จาก Google AI Studio
 
 async function analyzeGlassesImage(base64Image) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
@@ -11,31 +10,25 @@ async function analyzeGlassesImage(base64Image) {
   1. ประเมินแว่นตาที่ใส่อยู่ว่าขนาด (กว้าง/แคบ) และรูปทรง เข้ากับโครงหน้าหรือไม่
   2. ให้คำแนะนำสั้นๆ กระชับ ภาษาไทยเป็นกันเอง สุภาพ 3-4 บรรทัด สำหรับแสดงบนจอ Kiosk`;
 
-  const requestBody = {
-    contents: [{
-      parts: [
-        { text: promptText },
-        { inline_data: { mime_type: "image/jpeg", data: base64Data } }
-      ]
-    }]
-  };
-
- try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(requestBody)
+  try {
+    // ยิงรูปภาพไปที่ระบบหลังบ้านของเราเอง (ซ่อน API Key ไว้ที่นั่น)
+    const response = await fetch('/api/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ base64Data, promptText })
     });
+    
     const data = await response.json();
     
     if (!response.ok) {
       console.error("API Error Response:", data);
-      return `เกิดข้อผิดพลาดจาก API: ${data.error?.message || response.statusText}`;
+      return `เกิดข้อผิดพลาดจาก API: ${data.error}`;
     }
     
-    return data.candidates[0].content.parts[0].text;
+    return data.result;
+    
   } catch (error) {
-    console.error("Gemini API Error:", error);
+    console.error("System Error:", error);
     return `ขออภัย เกิดข้อผิดพลาดในระบบ: ${error.message}`;
   }
 }
